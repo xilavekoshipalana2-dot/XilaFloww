@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="manifest" href="./manifest.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1769d2">
@@ -133,5 +134,13 @@ $('resetBtn').onclick=()=>{if(confirm('Reset your profile, subjects, tasks and t
 if(data.profile){$('onboarding').classList.remove('active');$('bottomNav').hidden=false;showScreen('home')}else beginOnboarding();
 })();
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Service worker registration failed:", error));
+  });
+}
+ </script>
 </body>
 </html>
